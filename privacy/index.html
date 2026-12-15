@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy · CosmicMail</title>
+  <meta name="description" content="How CosmicMail handles your email, account credentials and other data.">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/icon.svg" alt="" width="28" height="28"> CosmicMail</a>
+      <nav>
+        <a href="https://github.com/CosmicMail/CosmicMail">GitHub</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <h1>Privacy policy</h1>
+      <p class="updated">Last updated 15 December 2026</p>
+
+      <p>CosmicMail is a mail client that runs on your computer. This policy explains what it does with your data. In short: your mail, passwords and sign-in tokens stay on your device. The CosmicMail project runs no servers that receive them, and the app contains no analytics or tracking.</p>
+
+      <h2>Who connects to what</h2>
+      <p>CosmicMail connects directly from your computer to the services you choose:</p>
+      <ul>
+        <li><strong>Your mail provider.</strong> To read, organize and send mail, CosmicMail connects to your provider over IMAP and SMTP, or to Microsoft Graph for Microsoft accounts. Your provider's own privacy policy covers what it does with your mail.</li>
+        <li><strong>Google and Microsoft sign-in.</strong> If you sign in with Google or Microsoft, CosmicMail opens their sign-in page in your browser. They then issue access tokens directly to the app on your computer. The CosmicMail project never receives your password or tokens.</li>
+        <li><strong>Gravatar (optional, off by default).</strong> If you turn on <em>Look up sender photos on Gravatar</em>, CosmicMail sends a SHA-256 hash of each sender's email address to Gravatar to fetch their photo. Gravatar's privacy policy applies to those requests.</li>
+        <li><strong>Remote images (optional, off by default).</strong> Images inside an email that are hosted elsewhere load only if you allow them. When they load, the server hosting them can see your IP address and that the message was opened.</li>
+      </ul>
+
+      <h2>What is stored on your device</h2>
+      <ul>
+        <li><strong>Accounts and credentials:</strong> account settings, passwords and sign-in tokens are kept in an encrypted file. The encryption key is held by your desktop's secure secret storage. CosmicMail never stores them in plain text.</li>
+        <li><strong>Mail cache:</strong> message headers and bodies are cached so your mail opens quickly and works offline.</li>
+        <li><strong>Drafts and settings:</strong> unsent drafts, attachments added to them, and your preferences.</li>
+      </ul>
+      <p>None of this leaves your device except to the services listed above.</p>
+
+      <h2>Google user data</h2>
+      <p>When you connect a Google account, CosmicMail requests access to Gmail (<code>https://mail.google.com/</code>) to read, organize, send and delete your mail at your request. It also requests your basic profile and email address, to identify the account in the app. This data is used only to provide these features to you, on your device. It is not sold, not used for advertising, not shared with anyone else, and not used to train AI models.</p>
+      <p>CosmicMail's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+      <h2>Removing your data</h2>
+      <p>Removing an account in CosmicMail's settings deletes its stored credentials from your device. You can also revoke CosmicMail's access at any time in your <a href="https://myaccount.google.com/connections">Google account</a> or <a href="https://account.live.com/consent/Manage">Microsoft account</a>. To remove everything, uninstall the app and delete its folders in <code>~/.local/share/app.cosmicmail.Mail</code> and <code>~/.cache/app.cosmicmail.Mail</code>.</p>
+
+      <h2>Changes and contact</h2>
+      <p>If this policy changes, the new version will be posted on this page with a new date. Questions can be raised as an <a href="https://github.com/CosmicMail/CosmicMail/issues">issue on GitHub</a>.</p>
+    </article>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      CosmicMail is free software under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a>,
+      based on <a href="https://github.com/cosmic-ext-orbit/cosmic-ext-mail">cosmic-ext-mail</a> by Eduardo Flores.
+      It is not affiliated with System76. ·
+      <a href="/privacy/">Privacy policy</a>
+    </div>
+  </footer>
+</body>
+</html>

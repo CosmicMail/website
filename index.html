@@ -1,62 +1,278 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CosmicMail: a mail client for the COSMIC desktop</title>
-  <meta name="description" content="CosmicMail is a free, open-source mail client for the COSMIC desktop. Your mail and passwords stay on your device.">
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/style.css">
+  <title>CosmicMail: mail for the COSMIC desktop</title>
+  <meta name="description" content="CosmicMail is a fast, private, open-source mail client for the COSMIC desktop. Any IMAP account, Google and Microsoft sign-in, aliases and all your folders. Your mail stays on your device.">
+  <meta name="theme-color" content="#05061a">
+  <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/SpaceGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cosmicmail.app/">
+  <meta property="og:title" content="CosmicMail: mail for the COSMIC desktop">
+  <meta property="og:description" content="A fast, private, open-source mail client for COSMIC. Your mail stays on your device.">
+  <meta property="og:image" content="https://cosmicmail.app/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
-  <header class="site">
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="nebula one" aria-hidden="true"></div>
+  <div class="nebula two" aria-hidden="true"></div>
+  <div class="nebula three" aria-hidden="true"></div>
+
+  <header class="nav">
     <div class="wrap">
-      <a class="brand" href="/"><img src="/icon.svg" alt="" width="28" height="28"> CosmicMail</a>
-      <nav>
-        <a href="https://github.com/CosmicMail/CosmicMail">GitHub</a>
-        <a href="/privacy/">Privacy</a>
+      <a class="brand" href="/"><img src="/assets/img/logo.svg" alt="" width="34" height="34"><span class="word">Cosmic<span>Mail</span></span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a class="hide-sm" href="#features">Features</a>
+        <a class="hide-sm" href="#privacy">Privacy</a>
+        <a class="hide-sm" href="https://github.com/CosmicMail/CosmicMail">GitHub</a>
+        <a class="button primary small" href="#get">Get CosmicMail</a>
       </nav>
     </div>
   </header>
 
-  <main class="wrap">
+  <main id="main">
     <section class="hero">
-      <img src="/icon.svg" alt="CosmicMail icon">
-      <h1>Mail for the COSMIC desktop</h1>
-      <p>A free, open-source mail client built for COSMIC. Your mail and passwords stay on your device.</p>
-      <div class="actions">
-        <a class="button primary" href="https://github.com/CosmicMail/CosmicMail/releases">Download</a>
-        <a class="button" href="https://github.com/CosmicMail/CosmicMail">Source code</a>
+      <div class="wrap">
+        <div>
+          <p class="badge reveal"><b>New</b> Aliases and custom folders</p>
+          <h1 class="reveal" style="--delay: 0.05s">Your inbox,<br><span class="gold">among the stars.</span></h1>
+          <p class="lede reveal" style="--delay: 0.12s">CosmicMail is a fast, private mail client made for the COSMIC desktop. It connects straight to your provider, and your mail and passwords never leave your computer.</p>
+          <div class="hero-actions reveal" style="--delay: 0.2s">
+            <a class="button primary" href="#get">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              Get CosmicMail
+            </a>
+            <a class="button" href="https://github.com/CosmicMail/CosmicMail">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></svg>
+              Source code
+            </a>
+          </div>
+          <ul class="hero-meta reveal" style="--delay: 0.28s">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Free and open source</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>No tracking</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Built in Rust</li>
+          </ul>
+        </div>
+
+        <div class="orbit-logo" aria-hidden="true">
+          <svg viewBox="0 0 128 128">
+            <g class="float">
+              <g transform="rotate(-16 64 66)"><g class="wobble"><path d="M10 66 A54 16 0 0 1 118 66" fill="none" stroke="#F5A524" stroke-width="5" stroke-linecap="round"/></g></g>
+              <rect x="26" y="38" width="76" height="56" rx="12" fill="#4F3FD6"/>
+              <path d="M30 43 L59.5 64.5 a8 8 0 0 0 9 0 L98 43 Z" fill="#8576FF"/>
+              <g transform="rotate(-16 64 66)"><g class="wobble"><path d="M10 66 A54 16 0 0 0 118 66" fill="none" stroke="#F5A524" stroke-width="5" stroke-linecap="round"/></g></g>
+            </g>
+            <path class="sparkle" d="M104 10 L106.8 18.2 L115 21 L106.8 23.8 L104 32 L101.2 23.8 L93 21 L101.2 18.2 Z" fill="#F5A524"/>
+            <circle class="dot" cx="20" cy="26" r="3" fill="#F5A524"/>
+          </svg>
+        </div>
       </div>
     </section>
 
-    <ul class="features">
-      <li><strong>Any IMAP account</strong><span>iCloud, Fastmail, your own server, or any provider with IMAP and SMTP.</span></li>
-      <li><strong>Google and Microsoft sign-in</strong><span>Sign in through your browser. No passwords stored for these accounts.</span></li>
-      <li><strong>Send-as addresses</strong><span>Send from aliases and custom-domain addresses. Replies use the address the mail was sent to.</span></li>
-      <li><strong>All your folders</strong><span>Your own folders sync alongside Inbox, Sent, Archive and the rest.</span></li>
-      <li><strong>Private by default</strong><span>No tracking or analytics. Remote images stay blocked until you allow them.</span></li>
-      <li><strong>Native to COSMIC</strong><span>Built with libcosmic, so it fits your desktop's theme and layout.</span></li>
-    </ul>
+    <section class="preview" aria-labelledby="preview-title">
+      <div class="wrap">
+        <h2 id="preview-title" class="visually-hidden">A look inside CosmicMail</h2>
+        <div class="stage reveal">
+          <div class="window" role="img" aria-label="Illustration of the CosmicMail window: folders on the left, including custom iCloud folders, a list of messages, and an open message being answered from an alias.">
+            <div class="titlebar">
+              <span class="title">Mail</span>
+              <span class="search">Search mail</span>
+              <span class="controls"><span></span><span></span><span></span></span>
+            </div>
+            <div class="panes">
+              <div class="side">
+                <div class="compose">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                  New message
+                </div>
+                <div class="folder active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h5l1.5 3h5L16 13h5M5 5h14l2 8v6H3v-6z"/></svg>Inbox<span class="count">3</span></div>
+                <div class="folder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7zM14 3v4h4"/></svg>Drafts</div>
+                <div class="folder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 16-8-5 17-3-7z"/></svg>Sent</div>
+                <div class="folder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v4H3zM5 9v10h14V9M10 13h4"/></svg>Archive</div>
+                <div class="folder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg>Trash</div>
+                <div class="heading">you@icloud.com</div>
+                <div class="folder sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6h7l2 2h9v11H3z"/></svg>Projects</div>
+                <div class="folder sub2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6h7l2 2h9v11H3z"/></svg>2026</div>
+                <div class="folder sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6h7l2 2h9v11H3z"/></svg>Receipts</div>
+                <div class="folder sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6h7l2 2h9v11H3z"/></svg>Travel</div>
+              </div>
+              <div class="list">
+                <div class="msg unread selected"><div class="row"><span class="from">Ada Reyes</span><span class="time">09:41</span></div><div class="subject">Launch window moved to Friday</div></div>
+                <div class="msg unread"><div class="row"><span class="from">Orbital Weekly</span><span class="time">08:15</span></div><div class="subject">Issue 42: the quietest week in space</div></div>
+                <div class="msg unread"><div class="row"><span class="from">Star Party Club</span><span class="time">07:02</span></div><div class="subject">Saturday meetup: bring a telescope</div></div>
+                <div class="msg"><div class="row"><span class="from">Jonas Berg</span><span class="time">Yesterday</span></div><div class="subject">Re: Plans for 2026</div></div>
+                <div class="msg"><div class="row"><span class="from">Mira Patel</span><span class="time">Mon</span></div><div class="subject">Photos from the observatory</div></div>
+                <div class="msg"><div class="row"><span class="from">Lena Novak</span><span class="time">Sun</span></div><div class="subject">Your telescope order has shipped</div></div>
+              </div>
+              <div class="reader">
+                <h3>Launch window moved to Friday</h3>
+                <div class="meta">
+                  <span class="avatar">A</span>
+                  <div>Ada Reyes<small>to hello@yourdomain.com</small></div>
+                </div>
+                <p><span class="chip">Replying as hello@yourdomain.com</span></p>
+                <p>Hi! Quick heads-up: the launch window moved to Friday at 10:00. I've put the updated checklist in the Projects folder.</p>
+                <p>See you at the pad,<br>Ada</p>
+                <div class="bar" style="width: 92%"></div>
+                <div class="bar" style="width: 78%"></div>
+                <div class="bar" style="width: 85%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="callouts">
+          <div class="callout reveal"><span class="num">1</span><div><b>All your folders</b>Your own folders appear under each account, nested just like on the server.</div></div>
+          <div class="callout reveal" style="--delay: 0.1s"><span class="num">2</span><div><b>Reply as the right you</b>Replies go out from the alias a message was sent to, automatically.</div></div>
+          <div class="callout reveal" style="--delay: 0.2s"><span class="num">3</span><div><b>Threads and search</b>Conversations stay together, and search finds them fast.</div></div>
+        </div>
+      </div>
+    </section>
 
-    <h2>Build from source</h2>
-    <p>You need a recent Rust toolchain from <a href="https://rustup.rs">rustup</a>, <a href="https://github.com/casey/just">just</a>, and these packages (names for Pop!_OS, Ubuntu and Debian):</p>
-<pre><code>sudo apt install just clang libclang-dev cmake m4 pkg-config libssl-dev \
-  libxkbcommon-dev libfontconfig-dev libfreetype-dev libharfbuzz-dev \
-  libwayland-dev libexpat1-dev libsqlite3-dev</code></pre>
-    <p>Then build and install:</p>
-<pre><code>git clone https://github.com/CosmicMail/CosmicMail.git
-cd CosmicMail
-just build-release
-sudo just install</code></pre>
+    <section aria-label="Supported providers" style="padding: 2rem 0 3rem">
+      <div class="wrap reveal">
+        <p class="providers-label">Works with the mail you already have</p>
+        <ul class="providers">
+          <li>iCloud Mail</li>
+          <li>Gmail</li>
+          <li>Outlook.com</li>
+          <li>Microsoft 365</li>
+          <li>Fastmail</li>
+          <li>Your own IMAP server</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <p class="eyebrow">Features</p>
+          <h2>Everything mail should be.<br><span class="shine">Nothing it shouldn't.</span></h2>
+          <p class="lede">A focused, native mail app that handles the accounts, addresses and folders you actually use.</p>
+        </div>
+        <div class="grid">
+          <article class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></div>
+            <h3>Any IMAP account</h3>
+            <p>iCloud, Fastmail, your own server, or any provider with IMAP and SMTP. Add as many accounts as you like.</p>
+          </article>
+          <article class="card reveal" style="--delay: 0.08s">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-3 3 3 3m-6 0 2 2"/></svg></div>
+            <h3>Google and Microsoft sign-in</h3>
+            <p>Sign in through your browser. No passwords are stored for these accounts, just tokens kept encrypted on your device.</p>
+          </article>
+          <article class="card gold reveal" style="--delay: 0.16s">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg></div>
+            <h3>Send-as addresses</h3>
+            <p>Send from aliases and custom-domain addresses, and reply from whichever address a message was sent to.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/><path d="M8 13h8"/></svg></div>
+            <h3>All your folders</h3>
+            <p>Custom folders sync alongside Inbox, Sent, Archive and the rest, grouped by account and nested as on the server.</p>
+          </article>
+          <article class="card reveal" style="--delay: 0.08s">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></div>
+            <h3>Never miss a message</h3>
+            <p>CosmicMail keeps checking for new mail in the background and tells you when something arrives.</p>
+          </article>
+          <article class="card gold reveal" style="--delay: 0.16s">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+            <h3>Native to COSMIC</h3>
+            <p>Built with libcosmic in Rust, so it follows your theme, accent colour and layout, and feels at home.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" class="privacy-band">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow">Private by design</p>
+          <h2>Your mail orbits <span class="shine">your computer.</span> Not ours.</h2>
+          <p class="lede">There are no CosmicMail servers. The app connects directly to your mail provider, and everything it stores stays on your device.</p>
+          <ul class="checks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>Encrypted credentials.</b> Passwords and sign-in tokens are encrypted, with the key held in your desktop's secure storage.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>No tracking, ever.</b> No analytics, no telemetry, no accounts with us.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>Tracking pixels blocked.</b> Remote images stay off until you choose to load them.</span></li>
+          </ul>
+          <p style="margin-top: 2rem"><a href="/privacy/">Read the privacy policy &rarr;</a></p>
+        </div>
+        <div class="system reveal" style="--delay: 0.15s" aria-hidden="true">
+          <div class="ring r2">
+            <div class="planet"><span class="pill"><i></i>Google or Microsoft sign-in</span></div>
+            <div class="planet none opposite"><span class="pill"><i></i>CosmicMail servers</span></div>
+          </div>
+          <div class="ring r1">
+            <div class="planet"><span class="pill"><i></i>Your mail provider</span></div>
+          </div>
+          <div class="core">
+            <div>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              Your device
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="get">
+      <div class="wrap steps">
+        <div class="reveal">
+          <p class="eyebrow">Get CosmicMail</p>
+          <h2>Ready in four commands.</h2>
+          <p class="lede">Pre-built downloads are coming to <a href="https://github.com/CosmicMail/CosmicMail/releases">GitHub Releases</a>. Until then, CosmicMail builds from source on Pop!_OS, Ubuntu and Debian.</p>
+          <p>You need <a href="https://rustup.rs">Rust from rustup</a>. The first build takes a while, because it compiles the engine that displays HTML mail.</p>
+        </div>
+        <div class="terminal reveal" style="--delay: 0.1s">
+          <div class="terminal-bar">
+            <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>Terminal</span>
+            <button class="copy" type="button" data-copy="build-commands">Copy</button>
+          </div>
+<pre id="build-commands"><span class="c"># Build tools and libraries</span>
+<span class="p">$ </span><span data-line>sudo apt install just clang libclang-dev cmake m4 pkg-config libssl-dev libxkbcommon-dev libfontconfig-dev libfreetype-dev libharfbuzz-dev libwayland-dev libexpat1-dev libsqlite3-dev</span>
+
+<span class="c"># Get the source, build and install</span>
+<span class="p">$ </span><span data-line>git clone https://github.com/CosmicMail/CosmicMail.git &amp;&amp; cd CosmicMail</span>
+<span class="p">$ </span><span data-line>just build-release</span>
+<span class="p">$ </span><span data-line>sudo just install</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <div class="cta-box reveal">
+          <img src="/assets/img/logo.svg" alt="" width="96" height="96">
+          <h2>Ready for liftoff?</h2>
+          <p class="lede" style="margin-inline: auto">Free, open source and built in the open. Bring your inbox to COSMIC.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#get">Get CosmicMail</a>
+            <a class="button" href="https://github.com/CosmicMail/CosmicMail">Star on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="site">
+  <footer>
     <div class="wrap">
-      CosmicMail is free software under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a>,
-      based on <a href="https://github.com/cosmic-ext-orbit/cosmic-ext-mail">cosmic-ext-mail</a> by Eduardo Flores.
-      It is not affiliated with System76. ·
-      <a href="/privacy/">Privacy policy</a>
+      <div>
+        <a class="brand" href="/"><img src="/assets/img/logo.svg" alt="" width="34" height="34"><span class="word">Cosmic<span>Mail</span></span></a>
+        <p>Free software under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a>, based on <a href="https://github.com/cosmic-ext-orbit/cosmic-ext-mail">cosmic-ext-mail</a> by Eduardo Flores. COSMIC is a trademark of System76. CosmicMail is not affiliated with System76.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://github.com/CosmicMail/CosmicMail">GitHub</a>
+        <a href="https://github.com/CosmicMail/CosmicMail/issues">Report an issue</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
     </div>
   </footer>
 </body>

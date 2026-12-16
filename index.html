@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CosmicMail: mail for the COSMIC desktop</title>
   <meta name="description" content="CosmicMail is a fast, private, open-source mail client for the COSMIC desktop. Any IMAP account, Google and Microsoft sign-in, aliases and all your folders. Your mail stays on your device.">
-  <meta name="theme-color" content="#05061a">
+  <meta name="theme-color" content="#050d1c">
   <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/SpaceGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
@@ -42,7 +44,7 @@
       <div class="wrap">
         <div>
           <p class="badge reveal"><b>New</b> Aliases and custom folders</p>
-          <h1 class="reveal" style="--delay: 0.05s">Your inbox,<br><span class="gold">among the stars.</span></h1>
+          <h1 class="reveal" style="--delay: 0.05s">Your inbox,<br><span class="sky">among the stars.</span></h1>
           <p class="lede reveal" style="--delay: 0.12s">CosmicMail is a fast, private mail client made for the COSMIC desktop. It connects straight to your provider, and your mail and passwords never leave your computer.</p>
           <div class="hero-actions reveal" style="--delay: 0.2s">
             <a class="button primary" href="#get">
@@ -61,17 +63,8 @@
           </ul>
         </div>
 
-        <div class="orbit-logo" aria-hidden="true">
-          <svg viewBox="0 0 128 128">
-            <g class="float">
-              <g transform="rotate(-16 64 66)"><g class="wobble"><path d="M10 66 A54 16 0 0 1 118 66" fill="none" stroke="#F5A524" stroke-width="5" stroke-linecap="round"/></g></g>
-              <rect x="26" y="38" width="76" height="56" rx="12" fill="#4F3FD6"/>
-              <path d="M30 43 L59.5 64.5 a8 8 0 0 0 9 0 L98 43 Z" fill="#8576FF"/>
-              <g transform="rotate(-16 64 66)"><g class="wobble"><path d="M10 66 A54 16 0 0 0 118 66" fill="none" stroke="#F5A524" stroke-width="5" stroke-linecap="round"/></g></g>
-            </g>
-            <path class="sparkle" d="M104 10 L106.8 18.2 L115 21 L106.8 23.8 L104 32 L101.2 23.8 L93 21 L101.2 18.2 Z" fill="#F5A524"/>
-            <circle class="dot" cx="20" cy="26" r="3" fill="#F5A524"/>
-          </svg>
+        <div class="hero-logo" aria-hidden="true">
+          <img src="/assets/img/logo.svg" alt="" width="460" height="460">
         </div>
       </div>
     </section>
@@ -82,7 +75,7 @@
         <div class="stage reveal">
           <div class="window" role="img" aria-label="Illustration of the CosmicMail window: folders on the left, including custom iCloud folders, a list of messages, and an open message being answered from an alias.">
             <div class="titlebar">
-              <span class="title">Mail</span>
+              <span class="title">CosmicMail</span>
               <span class="search">Search mail</span>
               <span class="controls"><span></span><span></span><span></span></span>
             </div>
@@ -167,7 +160,7 @@
             <h3>Google and Microsoft sign-in</h3>
             <p>Sign in through your browser. No passwords are stored for these accounts, just tokens kept encrypted on your device.</p>
           </article>
-          <article class="card gold reveal" style="--delay: 0.16s">
+          <article class="card sky reveal" style="--delay: 0.16s">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg></div>
             <h3>Send-as addresses</h3>
             <p>Send from aliases and custom-domain addresses, and reply from whichever address a message was sent to.</p>
@@ -182,7 +175,7 @@
             <h3>Never miss a message</h3>
             <p>CosmicMail keeps checking for new mail in the background and tells you when something arrives.</p>
           </article>
-          <article class="card gold reveal" style="--delay: 0.16s">
+          <article class="card sky reveal" style="--delay: 0.16s">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
             <h3>Native to COSMIC</h3>
             <p>Built with libcosmic in Rust, so it follows your theme, accent colour and layout, and feels at home.</p>

@@ -43,7 +43,7 @@
     <a class="button" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>Download for Linux</a>
     <a class="textlink" href="#tour">Take the tour <span>&rarr;</span></a>
   </div>
-  <p class="meta rise d5">Version 0.3.0 &middot; .deb, .rpm and AppImage &middot; Free and open source</p>
+  <p class="meta rise d5">Version 0.3.1 &middot; .deb, .rpm and AppImage &middot; Free and open source</p>
   <div class="stage">
     <div class="window" id="window"><img src="/assets/img/shots/inbox-newsletter.webp" srcset="/assets/img/shots/inbox-newsletter-1200.webp 1200w, /assets/img/shots/inbox-newsletter.webp 2337w" sizes="(max-width: 1328px) 100vw, 1280px" width="2337" height="1485" alt="CosmicMail with two accounts in the sidebar, an inbox, and a bookshop newsletter open in the reader" fetchpriority="high"></div>
   </div>
@@ -176,26 +176,49 @@
   <div class="download-in">
     <p class="kicker">Download</p>
     <h2 class="section-title">Ready when you are.</h2>
-    <p class="sub">CosmicMail 0.3.0 runs on Pop!_OS and Ubuntu 24.04 or newer, Fedora 44 and 45, and most other distributions through the AppImage.</p>
+    <p class="sub">CosmicMail 0.3.1 runs on Pop!_OS and Ubuntu 24.04 or newer, Fedora 44 and 45, and most other distributions through the AppImage.</p>
     <div class="cards">
       <div class="card">
         <span class="for">Pop!_OS, Ubuntu, Debian</span>
         <h3>.deb package</h3>
-        <div class="cmd"><code>sudo apt install ./cosmicmail_0.3.0-1_amd64.deb</code><button class="copy" type="button">Copy</button></div>
-        <a class="button get" href="https://github.com/CosmicMail/CosmicMail/releases/download/0.3.0/cosmicmail_0.3.0-1_amd64.deb">Download .deb</a>
+        <div class="cmd"><code>sudo apt install ./cosmicmail_0.3.1-1_amd64.deb</code><button class="copy" type="button">Copy</button></div>
+        <a class="button get" href="https://github.com/CosmicMail/CosmicMail/releases/download/0.3.1/cosmicmail_0.3.1-1_amd64.deb">Download .deb</a>
       </div>
       <div class="card">
         <span class="for">Fedora, openSUSE</span>
         <h3>.rpm package</h3>
-        <div class="cmd"><code>sudo dnf install ./cosmicmail-0.3.0-1.x86_64.rpm</code><button class="copy" type="button">Copy</button></div>
-        <a class="button get" href="https://github.com/CosmicMail/CosmicMail/releases/download/0.3.0/cosmicmail-0.3.0-1.x86_64.rpm">Download .rpm</a>
+        <div class="cmd"><code>sudo dnf install ./cosmicmail-0.3.1-1.x86_64.rpm</code><button class="copy" type="button">Copy</button></div>
+        <a class="button get" href="https://github.com/CosmicMail/CosmicMail/releases/download/0.3.1/cosmicmail-0.3.1-1.x86_64.rpm">Download .rpm</a>
       </div>
       <div class="card alt">
         <span class="for">Any distribution</span>
         <h3>AppImage</h3>
         <div class="cmd"><code>chmod +x CosmicMail-x86_64.AppImage</code><button class="copy" type="button">Copy</button></div>
-        <a class="button get" href="https://github.com/CosmicMail/CosmicMail/releases/download/0.3.0/CosmicMail-x86_64.AppImage">Download AppImage</a>
+        <a class="button get" href="https://github.com/CosmicMail/CosmicMail/releases/download/0.3.1/CosmicMail-x86_64.AppImage">Download AppImage</a>
       </div>
+    </div>
+    <div class="updates">
+      <div class="updates-text">
+        <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg></span>
+        <div>
+          <h3>Updates come to you.</h3>
+          <p>The .deb and .rpm also add CosmicMail&rsquo;s signed package repository, so every new version arrives with your normal system updates.</p>
+        </div>
+      </div>
+      <div class="updates-cmds">
+        <div class="cmd"><code>sudo apt update &amp;&amp; sudo apt full-upgrade</code><button class="copy" type="button">Copy</button></div>
+        <div class="cmd"><code>sudo dnf upgrade</code><button class="copy" type="button">Copy</button></div>
+      </div>
+      <details class="repo-first">
+        <summary>Rather add the repository first?</summary>
+        <p>Pop!_OS, Ubuntu and Debian:</p>
+        <div class="cmd"><code>sudo curl -fsSLo /etc/apt/sources.list.d/cosmicmail.sources https://packages.cosmicmail.app/cosmicmail.sources &amp;&amp; sudo apt update &amp;&amp; sudo apt install cosmicmail</code><button class="copy" type="button">Copy</button></div>
+        <p>Fedora:</p>
+        <div class="cmd"><code>sudo dnf config-manager addrepo --from-repofile=https://packages.cosmicmail.app/cosmicmail.repo &amp;&amp; sudo dnf install cosmicmail</code><button class="copy" type="button">Copy</button></div>
+        <p>openSUSE, where the .rpm doesn&rsquo;t add the repository itself:</p>
+        <div class="cmd"><code>sudo zypper addrepo https://packages.cosmicmail.app/cosmicmail.repo &amp;&amp; sudo zypper install cosmicmail</code><button class="copy" type="button">Copy</button></div>
+        <p>Packages are signed with <a href="https://packages.cosmicmail.app/cosmicmail.asc">this key</a>, fingerprint <code class="fpr">1BFD A262 1E66 268C C40B 5897 99E9 2300 A7CC 54AC</code>.</p>
+      </details>
     </div>
     <p class="fine">Arm64 packages, checksums and older versions are on the <a href="https://github.com/CosmicMail/CosmicMail/releases">releases page</a>. Or <a href="https://github.com/CosmicMail/CosmicMail#build-from-source">build it from source</a>.</p>
   </div>
